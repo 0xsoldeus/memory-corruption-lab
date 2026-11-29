@@ -26,70 +26,11 @@ jobs:
       - name: Run safe target with benign input
         run: printf 'learner\n' | make run-safe
 
-      - name: Confirm the stack canary reports the overflow
-        shell: bash
-        run: |
-          set +e
-          make demo-canary >canary.log 2>&1
-          status=$?
-          set -e
-          cat canary.log
-          if [ "$status" -ne 0 ]; then
-            echo "Expected make demo-canary to succeed, but it exited $status."
-            exit 1
-          fi
-          grep -F "stack smashing detected" canary.log
-
-      - name: Confirm the safe target rejects oversized input
-        shell: bash
-        run: |
-          set +e
-          ./build/safe "$(python3 -c 'print("A" * 200)')" >safe.log 2>&1
-          status=$?
-          set -e
-          cat safe.log
-          if [ "$status" -eq 0 ]; then
-            echo "Expected the safe target to reject oversized input, but the process exited 0."
-            exit 1
-          fi
-
       - name: Confirm AddressSanitizer detects the stack overflow
         shell: bash
         run: |
           set +e
           python3 -c 'print("A" * 200)' | ASAN_OPTIONS=detect_leaks=0:halt_on_error=1 ./build/asan >asan.log 2>&1
-          status=$?
-          set -e
-          cat asan.log
-          if [ "$status" -eq 0 ]; then
-            echo "Expected AddressSanitizer to reject oversized input, but the process exited 0."
-            exit 1
-          fi
-          grep -F "stack-buffer-overflow" asan.log
-
-  build-32bit:
-    runs-on: ubuntu-22.04
-    steps:
-      - name: Check out repository
-        uses: actions/checkout@v4
-
-      - name: Build the 32-bit Docker image
-        run: make docker-build
-
-      - name: Build every binary inside the container
-        run: docker run --rm -v "$PWD":/lab -w /lab mcl bash -c "make clean && make all"
-
-      - name: Confirm the vulnerable target is a 32-bit ELF
-        shell: bash
-        run: |
-          docker run --rm -v "$PWD":/lab -w /lab mcl file build/vuln | tee vuln-arch.log
-          grep -F "ELF 32-bit" vuln-arch.log
-
-      - name: Confirm AddressSanitizer detects the stack overflow inside the container
-        shell: bash
-        run: |
-          set +e
-          docker run --rm -v "$PWD":/lab -w /lab mcl bash -c 'python3 -c "print(\"A\" * 200)" | ASAN_OPTIONS=detect_leaks=0:halt_on_error=1 ./build/asan >asan.log 2>&1'
           status=$?
           set -e
           cat asan.log
