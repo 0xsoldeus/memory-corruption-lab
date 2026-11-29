@@ -4,7 +4,7 @@
 >
 > **Safety boundary:** This lab is intended for isolated, local learning. It demonstrates a bounds error and its consequences without weaponized payloads, shellcode, exploit automation, or remote targeting.
 
-[![CI](https://github.com/0xsoldeus/memory-corruption-lab/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/0xsoldeus/memory-corruption-lab/actions/workflows/ci.yml)
+[![CI](https://github.com/0xsoldeus/memory-corruption-lab/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/0xsoldeus/memory-corruption-lab/actions/workflows/ci.yml)\n\n[CI verification record](docs/verification.md)
 
 A reproducible, local-only buffer-overflow teaching lab covering memory safety, debugger observation, mitigation behavior, and secure C rewrites.
 
