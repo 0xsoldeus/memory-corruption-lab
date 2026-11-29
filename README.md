@@ -10,6 +10,12 @@
 
 A reproducible, local-only buffer-overflow teaching lab covering memory safety, debugger observation, mitigation behavior, and secure C rewrites.
 
+## Why this exists
+
+Most buffer-overflow material hands you an offset and an address and asks you to paste them in. That works right up until the compiler version changes, the build flips to 64-bit, or someone edits a source file — and then the learner ends up debugging a remembered number instead of the concept underneath it. Every value in this lab is derived from the binary in front of you: the offset comes from the stack frame in your own GDB session, the <code>win()</code> address comes from the symbol table of the binary you just compiled, and every mitigation observation comes from commands run against that same file.
+
+The exercises are graded on derivation and explanation, not on whether you reproduced a value from this page. The reference solution in [the exercise sheet](docs/exercises.md) is a dated record of one verified run against one exact binary, not a set of constants to copy: a different compiler version, a different flag set, or a 64-bit build moves the symbol and changes the frame layout.
+
 ## Learning objectives
 
 - Explain how an out-of-bounds write can corrupt adjacent stack data.
