@@ -1,8 +1,26 @@
 # CI verification record
 
-## Current verified run
+## Latest main CI run
 
 - Repository: `0xsoldeus/memory-corruption-lab`
+- Verified commit: `86f21906a8127141e888921f8dc9a71571a859df`
+- Date: 2026-11-29
+- Workflow run: https://github.com/0xsoldeus/memory-corruption-lab/actions/runs/46234151334 (CI run #33, conclusion `success`)
+
+| Job | Checks |
+|---|---|
+| `ubuntu-22-04` | `make all`; `make help`; benign `run-safe` input; ASan output grep for `stack-buffer-overflow`. |
+
+The following SUMMARY line was copied verbatim from the fetched log for job `ubuntu-22-04`:
+
+```
+SUMMARY: AddressSanitizer: stack-buffer-overflow ../../../../src/libsanitizer/asan/asan_interceptors.cpp:440 in __interceptor_strcpy
+```
+
+The fetched run has one job, `ubuntu-22-04`. At this revision the workflow does **not** assert the stack-canary diagnostic, oversized-safe-input rejection, or the 32-bit Docker build. Those three checks were present and passed in run #22 on commit `26348f7c3c4e64cf24a8a193c965022ad8a4498e`, but commit `7239c34` removed them from `ci.yml`. The restoration patch must be applied and pushed before this repository can describe those checks as part of current CI.
+
+## Previously verified single-job run
+
 - Verified commit: `f735d7e061fed7d8b4803ee2d7e30b178a34387e`
 - Date: 2026-11-29
 - Workflow run: https://github.com/0xsoldeus/memory-corruption-lab/actions/runs/46233421631 (CI run #31, conclusion `success`)
