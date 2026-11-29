@@ -175,3 +175,25 @@ Observed output:
 | Clear report and scope discipline | 10% |
 
 The ret2win exercise is intentionally limited to a local function in the training binary. It is not a general-purpose exploit framework.
+
+
+#### Reference solution (verification placeholder)
+
+Build and inspect the binary in the project container:
+
+```bash
+make docker-shell
+make vuln
+file build/vuln
+```
+
+- Architecture: TODO: record the architecture reported by `file build/vuln`.
+- Compiler flags: TODO: record the exact flags used by the Makefile `vuln` target.
+- Commit built: TODO: record the commit SHA checked out in the container.
+- `win()` address: TODO: derive with `nm build/vuln | grep win` and paste the command output; do not hardcode.
+
+The address and stack layout are build-dependent. Do not treat an address or offset from another binary as transferable. argv strings cannot contain NUL bytes; document any delivery limitation observed in the binary under test rather than forcing an input.
+
+Payload construction and control-flow redirection are intentionally not reproduced here. Use the exercise to explain the concepts and record your own debugger observations without publishing a copy-and-run payload.
+
+*Tested against commit TODO on Ubuntu 22.04 (Docker, gcc-multilib), date TODO.*
