@@ -129,6 +129,10 @@ Use <code>--n 8</code> for a 64-bit target and <code>--n 4</code> for a 32-bit t
 5. [Graded exercises](docs/exercises.md) — eight beginner, intermediate, and stretch exercises.
 6. [Known issues](docs/known-issues.md) — defects found in the lab, their cause, and the commit that fixed them.
 
+## Known issues
+
+See [known-issues.md](docs/known-issues.md) for a recorded ASan diagnostic and fix.
+
 ## Topics
 
 C memory safety · stack frames · out-of-bounds writes · GDB · cyclic patterns · local ret2win · AddressSanitizer · stack canaries · ASLR · NX · PIE · RELRO · FORTIFY · secure C APIs · compiler hardening

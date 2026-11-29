@@ -55,11 +55,3 @@ git show 1c13e4e^:src/vulnerable.c > src/vulnerable.c
 make asan
 python3 -c 'print("A" * 200)' | ASAN_OPTIONS=detect_leaks=0:halt_on_error=1 ./build/asan
 ```
-
-
-## ASan overlap diagnostic in earlier CI attempts
-
-- Reported symptom: CI runs #1–#3 reportedly matched `AddressSanitizer: strcpy-param-overlap` rather than the expected `stack-buffer-overflow` assertion. The original run logs were not re-fetched in this session.
-- Cause: the stdin staging buffer was an automatic array in the caller's stack frame; its memory range overlapped the callee's destination range in the observed layout.
-- Fix: the staging buffer was moved to static storage in `src/vulnerable.c`, separating those ranges. The overflow then surfaced as `stack-buffer-overflow`.
-- Reference: commit `1c13e4e`.
