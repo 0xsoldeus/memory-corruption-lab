@@ -108,19 +108,51 @@ This subsection records one verified run of the exercise above. It is a referenc
 | <code>win()</code> address | <code>0x0804921f</code> |
 | Toolchain | <code>gcc (Ubuntu 11.4.0-1ubuntu1~22.04.3) 11.4.0</code> on ubuntu 22.04 |
 | Build flags | <code>-Wall -Wextra -Wpedantic -std=c11 -O0 -g -fno-omit-frame-pointer -fno-stack-protector -fno-pie -z execstack -no-pie -m32</code> |
+| Commit built | <code>7c576cfd79a46112ca89d75033676f29f08a18f2</code> |
+| Build environment | ubuntu 22.04 (Docker image <code>mcl</code>, gcc-multilib) |
 
 The offset was measured with GDB on the binary being studied:
 
 ~~~gdb
 break src/vulnerable.c:31
-run
+run AAAA
+print $ebp
+print &buf
 print/d (char *)($ebp + 4) - (char *)&buf
+~~~
+
+Observed output from the reference build:
+
+~~~text
+$1 = (void *) 0xff80def8
+$2 = (char (*)[64]) 0xff80deb0
+$3 = 76
 ~~~
 
 The symbol address was read from the local symbol table of the same binary:
 
 ~~~bash
 nm -n ./build/vuln | grep ' win$'
+~~~
+
+Observed output:
+
+~~~text
+0804921f T win
+~~~
+
+The architecture and build flags come from the binary and the Makefile target that produced it:
+
+~~~bash
+file build/vuln
+make vuln
+~~~
+
+Observed output:
+
+~~~text
+build/vuln: ELF 32-bit LSB executable, Intel 80386, version 1 (SYSV), dynamically linked, interpreter /lib/ld-linux.so.2, BuildID[sha1]=d9da02a05418b3c6587c9335464ba5a18f46d8b2, for GNU/Linux 3.2.0, with debug_info, not stripped
+cc -Wall -Wextra -Wpedantic -std=c11 -O0 -g -fno-omit-frame-pointer -fno-stack-protector -fno-pie -z execstack -no-pie -m32 -o build/vuln src/vulnerable.c
 ~~~
 
 The driver from the exercise, with the measured offset and the local symbol address substituted:
@@ -154,7 +186,7 @@ Observed output:
 
 **Addresses vary by build.** <code>win()</code> is linked at a fixed address only for one exact binary. A different compiler version, a different flag set, a 64-bit build, or any edit to <code>src/vulnerable.c</code> moves the symbol, and a different frame layout changes the offset. The address <code>0x0804921f</code> also contains no zero byte, so the argv/strcpy variant above can carry it; a build whose symbol address contains an interior zero byte cannot be driven this way and needs a different delivery mechanism. Re-derive both values from the binary you actually built.
 
-*Tested against commit 2167032d4296ac4da991d948236497b2683c5f5b on ubuntu 22.04 (Docker).*
+*Re-verified against commit 7c576cfd79a46112ca89d75033676f29f08a18f2 on ubuntu 22.04 (Docker, gcc-multilib), 2026-11-29. Originally tested against commit 2167032d4296ac4da991d948236497b2683c5f5b on ubuntu 22.04 (Docker).*
 
 ### 8. Write a mitigation and remediation report
 
@@ -175,25 +207,3 @@ Observed output:
 | Clear report and scope discipline | 10% |
 
 The ret2win exercise is intentionally limited to a local function in the training binary. It is not a general-purpose exploit framework.
-
-
-#### Reference solution (verification placeholder)
-
-Build and inspect the binary in the project container:
-
-```bash
-make docker-shell
-make vuln
-file build/vuln
-```
-
-- Architecture: TODO: record the architecture reported by `file build/vuln`.
-- Compiler flags: TODO: record the exact flags used by the Makefile `vuln` target.
-- Commit built: TODO: record the commit SHA checked out in the container.
-- `win()` address: TODO: derive with `nm build/vuln | grep win` and paste the command output; do not hardcode.
-
-The address and stack layout are build-dependent. Do not treat an address or offset from another binary as transferable. argv strings cannot contain NUL bytes; document any delivery limitation observed in the binary under test rather than forcing an input.
-
-Payload construction and control-flow redirection are intentionally not reproduced here. Use the exercise to explain the concepts and record your own debugger observations without publishing a copy-and-run payload.
-
-*Tested against commit TODO on Ubuntu 22.04 (Docker, gcc-multilib), date TODO.*
