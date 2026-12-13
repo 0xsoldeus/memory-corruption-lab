@@ -8,7 +8,20 @@
 
 [CI verification record](docs/verification.md)
 
-A reproducible, local-only buffer-overflow teaching lab covering memory safety, debugger observation, mitigation behavior, and secure C rewrites.
+A reproducible, local-only C memory-safety lab covering stack and heap corruption, use-after-free detection, sanitizer diagnostics, and secure rewrites.
+
+## v0.2.0 — Heap and sanitizer expansion
+
+The lab now includes opt-in heap lifetime, heap bounds, and signed integer overflow exercises, each paired with a safe counterpart. AddressSanitizer and UndefinedBehaviorSanitizer produce explicit diagnostics; eight automated tests check the expected results and existing safe-input boundaries.
+
+```bash
+make all
+make test-sanitizers
+make report
+cat build/diagnostics.json
+```
+
+See [Heap and sanitizer walkthrough](docs/heap-and-sanitizers.md). The generated JSON report is also uploaded as a GitHub Actions artifact. This is local education only, not a remote exploit toolkit or a comprehensive security audit.
 
 ## Why this exists
 
@@ -17,6 +30,8 @@ Most buffer-overflow material hands you an offset and an address and asks you to
 The exercises are graded on derivation and explanation, not on whether you reproduced a value from this page. The reference solution in [the exercise sheet](docs/exercises.md) is a dated record of one verified run against one exact binary, not a set of constants to copy: a different compiler version, a different flag set, or a 64-bit build moves the symbol and changes the frame layout.
 
 ## Learning objectives
+- Identify heap use-after-free and heap buffer overflow diagnostics without relying on fixed addresses.
+- Verify signed integer overflow with UBSan and compare safe, widened arithmetic.
 
 - Explain how an out-of-bounds write can corrupt adjacent stack data.
 - Compile a deliberately vulnerable C program and inspect it with GDB.
@@ -59,7 +74,7 @@ The Makefile tests whether GCC can link a minimal 32-bit program. It selects <co
 
 | Command | Purpose |
 |---|---|
-| <code>make all</code> | Build the vulnerable, safe, ASan, and canary binaries |
+| <code>make all</code> | Build stack, heap, safe, ASan, and UBSan binaries |\n| <code>make heap</code> | Build heap-safety exercises with AddressSanitizer |\n| <code>make ubsan</code> | Build signed integer overflow UBSan exercise |\n| <code>make test-sanitizers</code> | Run eight memory-safety regression tests |\n| <code>make report</code> | Generate JSON diagnostic evidence |
 | <code>make vuln</code> | Build the intentionally vulnerable local target |
 | <code>make safe</code> | Build the hardened safe example |
 | <code>make asan</code> | Build the AddressSanitizer-instrumented target |
@@ -130,7 +145,7 @@ Use <code>--n 8</code> for a 64-bit target and <code>--n 4</code> for a 32-bit t
 
 ## Learning path and documentation
 
-1. [End-to-end walkthrough](docs/walkthrough.md) — follow the bug from source to repair.
+1. [Heap and sanitizer exercises](docs/heap-and-sanitizers.md) — observe use-after-free, heap bounds and signed overflow.\n2. [End-to-end walkthrough](docs/walkthrough.md) — follow the bug from source to repair.
 2. [GDB guide](docs/gdb.md) — inspect registers, stack frames, and derived offsets.
 3. [Mitigations](docs/mitigations.md) — compare canary, ASLR, NX, PIE, RELRO, and FORTIFY.
 4. [Secure C](docs/secure-c.md) — unsafe-to-safe API mapping and explicit length checks.
