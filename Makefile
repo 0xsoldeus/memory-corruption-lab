@@ -75,7 +75,11 @@ help:
 	@echo "  make clean        Remove build artifacts"
 	@echo "  make docker-build Build the canonical 32-bit Docker image (tag: mcl)"
 	@echo "  make docker-shell Build the image and open a shell in it with the repo mounted at /lab"
-	@echo "  make heap         Build heap AddressSanitizer demonstrations\n\t@echo "  make ubsan        Build signed-overflow UBSan demonstration"\n\t@echo "  make test-sanitizers Run eight sanitizer and safe-boundary tests"\n\t@echo "  make report       Write machine-readable diagnostic evidence"\n\t@echo "  make help         Show this help"
+	@echo "  make heap         Build heap AddressSanitizer demonstrations"
+	@echo "  make ubsan        Build signed-overflow UBSan demonstration"
+	@echo "  make test-sanitizers Run eight sanitizer and safe-boundary tests"
+	@echo "  make report       Write machine-readable diagnostic evidence"
+	@echo "  make help         Show this help"
 	@if [ "$(M32_AVAILABLE)" = yes ]; then echo "Vulnerable target architecture: 32-bit (-m32)"; else echo "Vulnerable target architecture: 64-bit (32-bit multilib unavailable)"; fi
 
 # v0.2.0: sanitizer-instrumented heap and undefined-behavior exercises.
