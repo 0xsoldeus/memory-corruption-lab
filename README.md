@@ -6,9 +6,15 @@
 
 [![CI](https://github.com/0xsoldeus/memory-corruption-lab/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/0xsoldeus/memory-corruption-lab/actions/workflows/ci.yml)
 
-[CI verification record](docs/verification.md)
+[CI verification record](docs/verification.md) · [**Interactive browser test drive**](site/)
 
 A reproducible, local-only C memory-safety lab covering stack and heap corruption, use-after-free detection, sanitizer diagnostics, and secure rewrites.
+
+## Interactive browser test drive
+
+Try the [interactive website](site/) without installing software. It has four animated examples (stack overflow, heap overflow, use-after-free, and signed integer overflow), a safe-vs-vulnerable switch, adjustable stack input, step-through controls, and an illustrated diagnostic console. The browser experience is a **JavaScript teaching simulation**; for real C, GDB, ASan, and UBSan evidence use the local lab below.
+
+When GitHub Pages is enabled, the expected hosted address is https://0xsoldeus.github.io/memory-corruption-lab/ . See [website setup](site/README.md) for deployment instructions.
 
 ## v0.2.0 — Heap and sanitizer expansion
 
