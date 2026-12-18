@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0c111b">
+  <meta name="description" content="Memory Corruption Lab: an interactive, browser-only playground for understanding stack buffer overflow, heap overflow, use-after-free, and integer overflow.">
+  <title>Memory Corruption Lab — Interactive Test Drive</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230c111b'/%3E%3Cpath d='M13 20h38M13 32h38M13 44h38' stroke='%237aefc0' stroke-width='6' stroke-linecap='round'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="./styles.css">
+  <script src="./app.js" defer></script>
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" aria-label="Lab navigation">
+      <a class="brand" href="./" aria-label="Memory Corruption Lab home">
+        <span class="brand-mark" aria-hidden="true"><span></span><span></span><span></span></span>
+        <span class="brand-copy"><strong>MCL<span class="brand-dot">.</span></strong><small>INTERACTIVE LAB</small></span>
+      </a>
+      <div class="side-section-label">LEARNING MODULES <span>04</span></div>
+      <nav class="module-nav" aria-label="Select a memory-safety exercise">
+        <button class="module-link active" type="button" data-scenario="stack" aria-pressed="true"><span class="module-num">01</span><span>Stack overflow</span><span class="module-arrow">↗</span></button>
+        <button class="module-link" type="button" data-scenario="heap" aria-pressed="false"><span class="module-num">02</span><span>Heap overflow</span><span class="module-arrow">↗</span></button>
+        <button class="module-link" type="button" data-scenario="uaf" aria-pressed="false"><span class="module-num">03</span><span>Use-after-free</span><span class="module-arrow">↗</span></button>
+        <button class="module-link" type="button" data-scenario="integer" aria-pressed="false"><span class="module-num">04</span><span>Integer overflow</span><span class="module-arrow">↗</span></button>
+      </nav>
+      <div class="side-section-label side-space">ABOUT THIS LAB</div>
+      <div class="side-explainer">
+        <span class="tiny-dot" aria-hidden="true"></span>
+        <span>See a memory mistake happen, then toggle the fix. Nothing is compiled or exploited in your browser.</span>
+      </div>
+      <div class="sidebar-bottom">
+        <a href="https://github.com/0xsoldeus/memory-corruption-lab" target="_blank" rel="noopener noreferrer" class="side-repo"><span aria-hidden="true">⌁</span> VIEW SOURCE <span aria-hidden="true">↗</span></a>
+        <div class="side-version"><span class="live-pulse" aria-hidden="true"></span> BROWSER SIMULATION <span class="side-version-num">v0.2.0</span></div>
+      </div>
+    </aside>
+
+    <div class="workspace">
+      <header class="topbar">
+        <div class="breadcrumb"><span>EDUCATION</span><span class="chev">/</span><strong>MEMORY SAFETY</strong><span class="chev">/</span><span class="muted-bread">TEST DRIVE</span></div>
+        <div class="topbar-right"><span class="topbar-flag"><span class="live-pulse"></span> OFFLINE READY</span><a class="github-link" href="https://github.com/0xsoldeus/memory-corruption-lab" target="_blank" rel="noopener noreferrer">GITHUB <span aria-hidden="true">↗</span></a></div>
+      </header>
+      <main id="main-content">
+        <section class="hero" aria-labelledby="main-title">
+          <div class="hero-glow" aria-hidden="true"></div>
+          <div class="hero-content">
+            <div class="eyebrow"><span class="eyebrow-line"></span> THE INTERACTIVE EXPERIENCE <span class="eyebrow-star">✳</span></div>
+            <h1 id="main-title">Memory doesn't<br><em>forgive guesses.</em></h1>
+            <p>What happens when a program writes too far, reads memory after releasing it, or exceeds a number's limit? <strong>Don't just read about it. Watch it happen.</strong></p>
+            <div class="hero-metrics">
+              <div><strong>04</strong><span>LIVE SCENARIOS</span></div>
+              <span class="hero-separator"></span>
+              <div><strong>02</strong><span>CODE PATHS</span></div>
+              <span class="hero-separator"></span>
+              <div><strong>00</strong><span>REAL EXPLOITS</span></div>
+            </div>
+          </div>
+          <div class="hero-visual" aria-hidden="true">
+            <div class="hero-chip"><div class="chip-top">M E M O R Y <span>0x0040</span></div><div class="chip-grid"><i></i><i></i><i></i><i></i><i class="hot"></i><i class="hot"></i><i></i><i></i><i></i><i></i><i></i><i></i></div><span>BOUNDARY / 08</span></div>
+            <div class="floating-chip chip-a">BUFFER[08]</div><div class="floating-chip chip-b">ACCESS DENIED<span> ↗</span></div>
+          </div>
+        </section>
+
+        <section class="modules-strip" aria-label="Choose a lesson">
+          <div class="section-heading"><div><span class="section-index">01 / EXPLORE</span><h2>Choose an experiment</h2></div><span class="section-aside">CLICK ANY MODULE TO BEGIN</span></div>
+          <div class="scenario-grid">
+            <button class="scenario-card selected" type="button" data-scenario="stack" aria-pressed="true">
+              <span class="scenario-top"><span class="scenario-icon">[ ]</span><span class="scenario-order">01 / 04</span></span>
+              <strong>Stack overflow</strong><span class="scenario-sub">Too much data. Not enough room.</span><span class="scenario-foot">TRY SIMULATION <span aria-hidden="true">↗</span></span>
+            </button>
+            <button class="scenario-card" type="button" data-scenario="heap" aria-pressed="false">
+              <span class="scenario-top"><span class="scenario-icon">{ }</span><span class="scenario-order">02 / 04</span></span>
+              <strong>Heap overflow</strong><span class="scenario-sub">One byte beyond the boundary.</span><span class="scenario-foot">TRY SIMULATION <span aria-hidden="true">↗</span></span>
+            </button>
+            <button class="scenario-card" type="button" data-scenario="uaf" aria-pressed="false">
+              <span class="scenario-top"><span class="scenario-icon">↺</span><span class="scenario-order">03 / 04</span></span>
+              <strong>Use-after-free</strong><span class="scenario-sub">Accessing memory after return.</span><span class="scenario-foot">TRY SIMULATION <span aria-hidden="true">↗</span></span>
+            </button>
+            <button class="scenario-card" type="button" data-scenario="integer" aria-pressed="false">
+              <span class="scenario-top"><span class="scenario-icon">#</span><span class="scenario-order">04 / 04</span></span>
+              <strong>Integer overflow</strong><span class="scenario-sub">A number goes beyond its range.</span><span class="scenario-foot">TRY SIMULATION <span aria-hidden="true">↗</span></span>
+            </button>
+          </div>
+        </section>
+
+        <section class="lab-section" aria-labelledby="lab-title">
+          <div class="section-heading lab-heading"><div><span class="section-index">02 / THE WORKBENCH</span><h2 id="lab-title">Make the invisible visible.</h2></div><span class="section-aside">INTERACTIVE WALKTHROUGH</span></div>
+          <div class="workbench">
+            <div class="workbench-main">
+              <div class="workbench-header"><div><span class="panel-eyebrow" id="scenarioNum">EXPERIMENT 01 / 04</span><h3 id="scenarioTitle">Stack buffer overflow</h3><p id="scenarioDescription">A fixed-size buffer receives more data than it can hold.</p></div><span class="sim-state state-ready" id="stateBadge" role="status">READY</span></div>
+              <div class="workbench-controls">
+                <div class="switcher" role="group" aria-label="Choose unsafe or safe code">
+                  <button id="unsafeBtn" type="button" class="switch-option active unsafe" aria-pressed="true">✕ &nbsp;VULNERABLE CODE</button>
+                  <button id="safeBtn" type="button" class="switch-option" aria-pressed="false">✓ &nbsp;SAFE FIX</button>
+                </div>
+                <div class="payload-control" id="payloadControl"><label for="payloadRange">INPUT LENGTH <strong id="payloadValue">12</strong> bytes</label><input id="payloadRange" type="range" min="1" max="16" value="12"><div class="payload-range-labels"><span>1 BYTE</span><span>16 BYTES</span></div></div>
+              </div>
+              <div class="memory-panel">
+                <div class="memory-panel-label"><span>MEMORY VISUALIZER <span class="mini-live"></span></span><span id="memorySizeLabel">8 VISIBLE SLOTS · NOT TO SCALE</span></div>
+                <div id="memoryVisual" class="memory-visual" aria-label="Memory boxes showing data allocation" aria-live="polite"></div>
+                <div class="memory-legend"><span><i class="legend-box legend-free"></i> AVAILABLE</span><span><i class="legend-box legend-written"></i> IN USE</span><span><i class="legend-box legend-danger"></i> INVALID ACCESS</span></div>
+              </div>
+              <div class="playback"><div class="playback-buttons"><button class="primary-action" type="button" id="playBtn"><span class="play-icon" aria-hidden="true">▶</span><span id="playText">RUN SIMULATION</span></button><button class="secondary-action" type="button" id="stepBtn">NEXT STEP <span aria-hidden="true">→</span></button><button class="reset-action" type="button" id="resetBtn" aria-label="Reset experiment" title="Reset experiment">↺</button></div><div class="step-counter" id="stepCounter">STEP 00 / 04</div></div>
+            </div>
+            <div class="workbench-console">
+              <div class="console-header"><span class="console-dots"><i></i><i></i><i></i></span><strong>diagnostic.log</strong><span class="console-tag">SIMULATED</span></div>
+              <div class="terminal-lines" id="terminalLines" role="log" aria-live="polite" aria-label="Illustrative simulated diagnostic output"></div>
+              <div class="console-bottom"><span><span class="cursor"></span> NO SYSTEM CODE EXECUTED</span><span id="consoleCount">00 EVENTS</span></div>
+              <div class="explanation-card"><span class="explain-label">WHAT'S HAPPENING?</span><p id="explanationText">Choose a run mode, then press Run Simulation to see each step.</p><div class="explain-note" id="learningNote">A visual analogy for real memory-safety concepts.</div></div>
+            </div>
+          </div>
+          <div class="code-compare"><div class="code-heading"><div><span class="section-index">03 / UNDER THE HOOD</span><h3>What does the real C code do?</h3></div><span class="snippet-source" id="snippetLabel">SIMPLIFIED FROM src/vulnerable.c</span></div><pre class="code-window"><code id="sourceSnippet"></code></pre><div class="code-note"><span>i</span><p>The visualizer is a <strong>JavaScript teaching simulation</strong>, not a C compiler. Commands in the repository run genuine local sanitizer-instrumented C programs.</p><a href="https://github.com/0xsoldeus/memory-corruption-lab/tree/main/src" target="_blank" rel="noopener noreferrer">VIEW ORIGINAL C FILES ↗</a></div></div>
+        </section>
+
+        <section class="workflow-section">
+          <div class="section-heading"><div><span class="section-index">04 / THE BIG PICTURE</span><h2>From a bug to a better program.</h2></div></div>
+          <div class="process-track"><div class="process-step"><span>01</span><strong>BUILD</strong><small>Create a small test program.</small></div><div class="process-step"><span>02</span><strong>TRIGGER</strong><small>Reproduce the mistake locally.</small></div><div class="process-step"><span>03</span><strong>DETECT</strong><small>Observe a sanitizer diagnostic.</small></div><div class="process-step"><span>04</span><strong>FIX</strong><small>Check bounds and lifetimes.</small></div><div class="process-step"><span>05</span><strong>VERIFY</strong><small>Run tests again.</small></div></div>
+          <div class="real-lab-card"><div><span class="section-index">TAKE IT FURTHER</span><h3>Ready for the real lab?</h3><p>Clone the repository to compile the C examples, inspect GDB output, and generate real sanitizer evidence. Run vulnerable code only in a disposable environment you control.</p></div><div class="real-lab-action"><div class="command-line"><code>make all && make test-sanitizers && make report</code><button type="button" id="copyBtn" aria-label="Copy lab commands">COPY</button></div><a href="https://github.com/0xsoldeus/memory-corruption-lab#quick-start" target="_blank" rel="noopener noreferrer">GET STARTED ON GITHUB <span aria-hidden="true">↗</span></a></div></div>
+        </section>
+        <footer class="footer"><span>MCL / MEMORY CORRUPTION LAB <span class="footer-muted">— AN EDUCATIONAL PROJECT BY 0xsoldeus</span></span><span>LOCAL LEARNING ONLY · v0.2.0</span></footer>
+      </main>
+    </div>
+  </div>
+</body>
+</html>
